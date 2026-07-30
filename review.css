@@ -1,0 +1,367 @@
+/* review.css · the comparison console.
+ * Operate mode: the instrument frames the builds and stays quiet.
+ *
+ * Warm ground, per the Hogtown palette in warm.css. The console sits one step
+ * deeper than the page it frames so the build reads as the object on the bench
+ * and the furniture recedes — hairlines, mono, one cyan current-state mark.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  /* minmax(0, 1fr): without the 0 floor the column adopts the widest item's
+     min-content — the five-tab rail — and the whole console overflows on phones. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  font-family: var(--font-body);
+  background: var(--color-paper-3);
+  color: var(--color-ink-soft);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Console bar ──────────────────────────────────────────────── */
+
+/* Eight builds cannot share a row with the identity block and the tools, so the
+   tab rail always owns its own full-width row and the names always fit. */
+.console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.console__id {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: var(--space-sm) var(--space-lg);
+  min-width: 13rem;
+}
+.console__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+.console__sub {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+
+.console__tabs {
+  order: 2;
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* The rule between build 05 and the three crosses. */
+.console__split {
+  flex: none;
+  width: 1px;
+  margin-inline: -1px;
+  background: var(--color-rule-strong);
+  box-shadow: 0 0 0 2px var(--color-void);
+  z-index: 1;
+}
+
+.console__tabs button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: var(--space-sm) var(--space-md);
+  border-right: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-faint);
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.console__tabs button:last-child { border-right: 0; }
+.console__tabs button span { overflow: hidden; text-overflow: ellipsis; }
+
+/* The three crosses are marked so the two families never blur together. */
+.console__tabs button.is-mix i { color: var(--color-ember); }
+.console__tabs button.is-mix[aria-selected="true"] i { color: var(--color-ember); }
+.console__tabs button.is-mix[aria-selected="true"]::after { background: var(--color-ember); }
+
+.console__tabs button i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+}
+.console__tabs button:hover { color: var(--color-ink-soft); background: var(--color-paper-2); }
+
+.console__tabs button[aria-selected="true"] {
+  color: var(--color-ink);
+  background: color-mix(in oklch, var(--color-paper) 90%, var(--color-cyan) 10%);
+}
+.console__tabs button[aria-selected="true"] i { color: var(--color-cobalt); opacity: 1; }
+/* The current-state mark: one cobalt rule sitting on the console's own edge. */
+.console__tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--color-cobalt);
+}
+
+/* The chosen build. Marked permanently, not only while it is selected — the point
+   of the mark is to stay findable when you are looking at one of the other seven.
+   It sits after the selected-state rules so hover and selection cannot grey it out;
+   both of those carry the same specificity and would otherwise win on order. */
+.console__tabs button.is-pick,
+.console__tabs button.is-pick:hover {
+  background: color-mix(in oklch, var(--color-paper) 86%, var(--color-pear) 14%);
+}
+.console__tabs button.is-pick i { color: var(--color-pear-deep); opacity: 1; }
+.console__tabs button.is-pick[aria-selected="true"] {
+  background: color-mix(in oklch, var(--color-paper) 72%, var(--color-pear) 28%);
+}
+.console__tabs button.is-pick[aria-selected="true"] i { color: var(--color-pear-deep); }
+.console__tabs button.is-pick[aria-selected="true"]::after { background: var(--color-pear-edge); }
+
+/* ── Tools ────────────────────────────────────────────────────── */
+
+.console__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+  padding: var(--space-sm) var(--space-lg);
+}
+
+.widths { display: flex; border: 1px solid var(--color-rule); border-radius: var(--radius-sm); overflow: hidden; }
+.widths button {
+  padding: 0.42em 0.85em;
+  border-right: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.widths button:last-child { border-right: 0; }
+.widths button:hover { color: var(--color-ink-soft); }
+.widths button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+
+.tool {
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.tool:hover { background: var(--color-paper-2); color: var(--color-ink); }
+/* The tweaks rail only exists on build 07, so the button says so by going quiet
+   rather than by disappearing — a control that vanishes is a control you hunt for. */
+.tool:disabled { opacity: 0.4; cursor: default; }
+.tool:disabled:hover { background: none; color: var(--color-muted); }
+
+/* ── Brief strip ──────────────────────────────────────────────── */
+
+.brief {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  font-size: var(--text-sm);
+}
+.brief__claim { margin: 0; color: var(--color-ink-soft); }
+.brief__claim b {
+  margin-right: 0.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.brief__risk { margin: 0; color: var(--color-muted); }
+.brief__risk i {
+  margin-right: 0.5rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ember);
+}
+.brief__meta {
+  display: flex;
+  gap: var(--space-lg);
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.brief kbd {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--color-muted);
+}
+
+/* ── Stage ────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: stretch;
+  padding: 0;
+  /* A faint diagonal hatch, so a full-bleed cream build still reads as an object
+     sitting on the bench rather than as the bench itself. */
+  /* Mixed from the tokens rather than restated, so the bench keeps its step below
+     the page when the ground moves again. */
+  background:
+    repeating-linear-gradient(45deg,
+      var(--color-paper-3) 0 8px,
+      color-mix(in oklch, var(--color-paper-3) 94%, var(--color-ink)) 8px 16px);
+}
+
+.stage__frame {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  margin-inline: auto;
+  background: var(--color-paper);
+  /* Width changes instantly, on purpose. This box wraps an iframe, so animating
+     its width re-lays-out the entire embedded document on every frame, and what
+     a reviewer sees in between is a run of layouts at widths they did not ask
+     for. The device chrome fades in instead — that carries the state change
+     without touching layout. */
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+}
+.stage__frame.is-device {
+  border-left-color: var(--color-rule);
+  border-right-color: var(--color-rule);
+  box-shadow: 0 1rem 3.5rem oklch(45% 0.045 70 / 0.18);
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--color-paper);
+}
+
+.stage__size {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-md);
+  margin: 0;
+  padding: 0.25em 0.7em;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--color-paper) 92%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+  pointer-events: none;
+}
+
+/* ── Dock ─────────────────────────────────────────────────────── */
+
+.dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.dock a { transition: color var(--dur-fast) var(--ease-out); }
+.dock a:hover { color: var(--color-cobalt); }
+
+/* ── Responsive: the console folds, the stage keeps priority ──── */
+
+/* Build names survive wherever they fit. They vanish only in the crowded band
+   where the tab rail shares one row with the identity block and the tools, and
+   again on phones where five names cannot fit at all. */
+/* The rail owns a full row at every width, so names survive as long as eight of
+   them can share that row legibly. Below that the numerals carry it, and the
+   brief strip names the current build anyway. */
+@media (max-width: 66rem) {
+  .brief__meta { display: none; }
+  .console__tabs button { gap: 0.35rem; padding-inline: var(--space-sm); font-size: var(--text-xs); }
+}
+
+@media (max-width: 54rem) {
+  body { overflow: auto; }
+  .console__id { flex: 1 1 100%; min-width: 0; }
+  .console__tabs button span { display: none; }
+  .console__tabs button i { font-size: var(--text-sm); opacity: 1; }
+  .console__tools {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-left: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .brief { flex-direction: column; gap: var(--space-2xs); }
+  .stage { min-height: 70svh; }
+}
+
+@media (max-width: 34rem) {
+  /* Three width buttons plus two tools exceed 320px on one line, which pushes
+     the whole console wider than the viewport. Give them two rows. */
+  .console__tools { flex-wrap: wrap; }
+  .widths { flex: 1 1 100%; }
+  .widths button { flex: 1; padding-inline: 0.4em; text-align: center; }
+  .tool { flex: 1 1 0; text-align: center; }
+  .console__tabs button { padding-inline: 0.25rem; }
+  .console__split { display: none; }
+  .brief__risk { display: none; }
+  .dock { gap: var(--space-md); }
+}

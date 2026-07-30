@@ -1,0 +1,456 @@
+/* 05 · EMBER
+ * Colour does the sectioning: a warm room, a dark workshop, a warm room again.
+ * Committed colour strategy — the ember field owns whole regions, not accents.
+ * Grain over everything; printed halftone in the warm rooms.
+ */
+
+:root {
+  --ember-field:  oklch(70% 0.155 62);
+  --ember-deep:   oklch(60% 0.155 52);
+  --ember-ink:    oklch(22% 0.055 55);
+  /* 4.5:1 against the ember field — the softer 34% reads better but fails. */
+  --ember-ink-2:  oklch(29% 0.055 55);
+  --ember-rule:   oklch(52% 0.10 55 / 0.42);
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink-soft);
+}
+
+/* Film grain, so neither temperature reads as flat digital fill. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Arrival, Ember: a frame comes up out of the grain — exposure resolving on film
+   rather than an element sliding onto a page. */
+.js [data-reveal] {
+  opacity: 0;
+  filter: blur(6px) saturate(0.6);
+  transition: opacity 1s var(--ease-out), filter 1s var(--ease-out);
+}
+/* The rested state comes from common.css (`filter: none`). Do not restate it as
+   blur(0) — that leaves a compositing layer on every section for the page's life. */
+
+/* ── Header ───────────────────────────────────────────────────── */
+
+.head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  color: var(--color-ink);
+  transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.head.is-lifted { background: oklch(11% 0.012 258 / 0.72); backdrop-filter: blur(12px); }
+.head.is-warm { color: var(--ember-ink); }
+.head.is-warm.is-lifted { background: oklch(70% 0.155 62 / 0.82); }
+
+.head__name { font-weight: 600; letter-spacing: -0.02em; }
+.head__nav { display: flex; gap: var(--space-lg); margin-left: auto; font-size: var(--text-sm); opacity: 0.72; }
+.head__nav a:hover { opacity: 1; }
+.head__cta {
+  padding: 0.5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  opacity: 0.8;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.head__cta:hover { opacity: 1; }
+
+@media (max-width: 60rem) { .head__nav { display: none; } .head__cta { margin-left: auto; } }
+
+/* ── Warm rooms ───────────────────────────────────────────────── */
+
+.warm {
+  position: relative;
+  background: var(--ember-field);
+  color: var(--ember-ink);
+  overflow: hidden;
+}
+/* The workshop's generic `h2 { color: var(--color-ink) }` outranks .warm on
+   colour, which put near-white display type on the ember field at 2.39:1.
+   Headings in a warm room take the room's ink. */
+.warm :where(h1, h2, h3) { color: inherit; }
+.warm__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: var(--space-4xl) var(--gutter);
+}
+.warm--top {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-h);
+}
+/* As a flex item the inner shrink-wraps its content and the auto margins then
+   centre it. Force it to own the full row so the copy stays on the gutter. */
+.warm--top .warm__inner { width: 100%; padding-block: var(--space-2xl); }
+.warm--close { padding-bottom: var(--space-2xl); }
+
+/* Printed halftone: a real dot screen, densest at the source. */
+.halftone {
+  position: absolute;
+  inset: -10% -5% auto auto;
+  width: min(70vw, 46rem);
+  aspect-ratio: 1;
+  background-image: radial-gradient(var(--ember-deep) 34%, transparent 36%);
+  background-size: 0.62rem 0.62rem;
+  -webkit-mask-image: radial-gradient(circle at 62% 34%, #000 8%, transparent 62%);
+  mask-image: radial-gradient(circle at 62% 34%, #000 8%, transparent 62%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.halftone--low {
+  inset: auto auto -22% -8%;
+  width: min(60vw, 34rem);
+  opacity: 0.6;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 0.35em 0.85em;
+  border: 1px solid var(--ember-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-top: var(--space-lg);
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.4vw, 6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 em {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.72em;
+  letter-spacing: -0.04em;
+}
+
+.warm__sub {
+  margin-top: var(--space-lg);
+  max-width: 46ch;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: var(--ember-ink-2);
+}
+.warm__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+.warm__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--ember-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--ember-ink-2);
+}
+.warm__facts b {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.warm__h {
+  margin-top: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.warm__h--sm { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+.warm__body {
+  margin-top: var(--space-lg);
+  max-width: 56ch;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--ember-ink-2);
+}
+.warm__body--lede { color: var(--ember-ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.9em 1.7em;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.btn--ink { background: var(--ember-ink); color: var(--ember-field); }
+.btn--ink:hover { background: oklch(15% 0.04 55); }
+.btn--outline { border-color: var(--ember-ink); color: var(--ember-ink); }
+.btn--outline:hover { background: oklch(22% 0.055 55 / 0.1); }
+.btn--sm { padding: 0.62em 1.25em; }
+.btn--lg { padding: 1.05em 2.2em; font-size: var(--text-base); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: var(--space-md); }
+.pills li {
+  padding: 0.32em 0.8em;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+.pills--warm { margin-top: var(--space-xl); }
+.pills--warm li { border-color: var(--ember-rule); color: var(--ember-ink-2); }
+
+.rows { max-width: 34rem; margin: var(--space-2xl) 0; }
+.rows > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--ember-rule);
+}
+.rows > div:last-child { border-bottom: 1px solid var(--ember-rule); }
+.rows dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  padding-top: 0.15em;
+}
+.rows dd { margin: 0; overflow-wrap: anywhere; }
+.rows a { border-bottom: 1px solid var(--ember-rule); }
+.rows a:hover { border-bottom-color: var(--ember-ink); }
+.rows .pending {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--ember-ink-2);
+  opacity: 0.75;
+}
+
+.about { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.portrait__well {
+  border: 1px solid var(--ember-rule);
+  border-radius: var(--radius-md);
+  background: oklch(62% 0.13 58);
+}
+.portrait__well .well__note { color: var(--ember-ink-2); }
+.portrait__well .well__note b { color: var(--ember-ink); }
+.portrait__well .well__play { border-color: var(--ember-rule); }
+
+@media (max-width: 52rem) {
+  .about { grid-template-columns: 1fr; }
+  .portrait { max-width: 17rem; }
+}
+
+/* ── The bridge: reel spans warm into dark ────────────────────── */
+
+.bridge {
+  position: relative;
+  background: linear-gradient(180deg, var(--ember-field) 0%, var(--ember-field) 42%, var(--color-void) 42%, var(--color-void) 100%);
+  padding: 0 var(--gutter) var(--space-3xl);
+}
+.bridge__figure {
+  max-width: calc(var(--shell) - 6rem);
+  margin-inline: auto;
+  padding-top: var(--space-2xl);
+}
+.bridge__well {
+  border: 1px solid oklch(40% 0.03 258);
+  border-radius: var(--radius-md);
+  background: oklch(15% 0.015 258);
+  box-shadow: 0 2rem 4.5rem oklch(20% 0.06 48 / 0.45);
+}
+.bridge figcaption {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+  text-align: center;
+}
+
+/* ── The workshop (dark bays) ─────────────────────────────────── */
+
+.workshop { background: var(--color-void); }
+
+.bay {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: var(--space-4xl) var(--gutter) 0;
+}
+
+.mark {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ember);
+}
+
+h2 {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+h3 { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); }
+p { max-width: 64ch; }
+
+.entries { display: grid; gap: var(--space-2xl); }
+.entry { padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--color-rule); }
+.entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.entry h3 { margin-bottom: var(--space-sm); }
+.entry p { color: var(--color-muted); }
+
+/* Tally: a ruled ledger, read as rows, not as four trophies. */
+.tally { border-top: 1px solid var(--color-rule); }
+.tally > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.tally dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.tally dd {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.tally dd small { font-size: 0.44em; font-weight: 500; color: var(--color-ember); letter-spacing: 0.02em; }
+
+.fine {
+  margin-top: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.say {
+  max-width: 32ch;
+  margin: var(--space-3xl) auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+.shot__well {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.shot:hover .shot__well { border-color: oklch(72% 0.18 48 / 0.45); }
+.shot__well--phone { width: 52%; }
+.shot figcaption {
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.shot figcaption b {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin-bottom: 0.15rem;
+}
+
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+.case__shots { display: grid; gap: var(--space-md); }
+.case__copy h3 { margin-bottom: var(--space-md); }
+.case__copy p { color: var(--color-muted); }
+.did { display: grid; gap: var(--space-xs); margin: var(--space-lg) 0 var(--space-xl); }
+.did li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+.did li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 0.6rem; height: 1px;
+  background: var(--color-ember);
+}
+.workshop .btn--outline { border-color: var(--color-rule-strong); color: var(--color-ink); }
+.workshop .btn--outline:hover { background: oklch(24% 0.02 258); }
+
+@media (max-width: 66rem) { .four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 52rem) { .case { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } }
+@media (max-width: 32rem) { .four { grid-template-columns: 1fr; } .shot__well--phone { width: 70%; } }
+
+/* ── Foot ─────────────────────────────────────────────────────── */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--gutter) var(--space-3xl);
+  background: var(--ember-field);
+  color: var(--ember-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.foot a { border-bottom: 1px solid var(--ember-rule); }
+.foot a:hover { color: var(--ember-ink); }

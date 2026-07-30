@@ -1,0 +1,192 @@
+/* tweaks.css · the decision rail.
+ *
+ * A review instrument bolted to the side of a build so the real calls — face, size,
+ * rhythm, colour, material — can be made by looking rather than by imagining.
+ *
+ * Deliberately styled with literal values and a system font stack. It must not read
+ * from the page's own tokens: the moment it does, changing the spacing scale also
+ * changes the control you are using to change it, and you can no longer tell what
+ * you are looking at.
+ *
+ * To ship the page without it, delete the two tags that load this file and tweaks.js.
+ */
+
+.tw {
+  --tw-bg: #FFFDF7;
+  --tw-ink: #262019;
+  --tw-soft: #5C5349;
+  --tw-line: #E2DCCC;
+  --tw-mark: #0064A6;
+  --tw-ok: #1E7A45;
+  --tw-no: #BC1724;
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 9000;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tw-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── The handle ───────────────────────────────────────────────── */
+
+.tw__toggle {
+  align-self: center;
+  flex: none;
+  padding: 1.1em 0.55em;
+  border: 1px solid var(--tw-line);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--tw-bg);
+  box-shadow: -2px 0 14px rgba(70, 55, 35, 0.10);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tw-soft);
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+.tw__toggle:hover { color: var(--tw-ink); }
+.tw__toggle:focus-visible { outline: 2px solid var(--tw-mark); outline-offset: 2px; }
+
+/* ── The panel ────────────────────────────────────────────────── */
+
+.tw__panel {
+  width: 21rem;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--tw-line);
+  background: var(--tw-bg);
+  box-shadow: -6px 0 40px rgba(70, 55, 35, 0.16);
+  overflow: hidden;
+}
+.tw[hidden] { display: none; }
+.tw:not(.is-open) .tw__panel { display: none; }
+
+.tw__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.9rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--tw-line);
+}
+.tw__head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+.tw__head p { margin: 0 0 0 auto; font-size: 11px; color: var(--tw-soft); }
+
+.tw__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.tw__group { padding: 0.85rem 1rem; border-bottom: 1px solid var(--tw-line); }
+.tw__group > h3 {
+  margin: 0 0 0.7rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tw-soft);
+}
+
+/* ── Controls ─────────────────────────────────────────────────── */
+
+.tw__row { display: grid; gap: 0.25rem; margin-bottom: 0.7rem; }
+.tw__row:last-child { margin-bottom: 0; }
+.tw__row label { display: flex; align-items: baseline; gap: 0.5em; font-size: 12px; }
+.tw__row label output {
+  margin-left: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tw-soft);
+}
+
+.tw select,
+.tw input[type="range"] { width: 100%; }
+
+.tw select {
+  padding: 0.4em 0.5em;
+  border: 1px solid var(--tw-line);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  color: var(--tw-ink);
+}
+.tw select:focus-visible,
+.tw input:focus-visible { outline: 2px solid var(--tw-mark); outline-offset: 1px; }
+
+.tw input[type="range"] { accent-color: var(--tw-mark); margin: 0; }
+
+.tw__check { display: flex; align-items: center; gap: 0.55em; font-size: 12px; }
+.tw__check input { accent-color: var(--tw-mark); }
+
+/* ── Contrast readout ─────────────────────────────────────────── */
+
+.tw__cx { display: grid; gap: 0.3rem; }
+.tw__cx div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: 11px;
+  color: var(--tw-soft);
+}
+.tw__cx b {
+  margin-left: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tw__cx b[data-pass="yes"] { color: var(--tw-ok); }
+.tw__cx b[data-pass="no"]  { color: var(--tw-no); }
+.tw__cx i {
+  flex: none;
+  width: 0.85em; height: 0.85em;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+
+.tw__foot { flex: none; display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--tw-line); }
+.tw__foot button {
+  flex: 1 1 0;
+  padding: 0.55em 0.5em;
+  border: 1px solid var(--tw-line);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tw-ink);
+  cursor: pointer;
+}
+.tw__foot button:hover { border-color: #C6BFAD; }
+.tw__foot button:focus-visible { outline: 2px solid var(--tw-mark); outline-offset: 1px; }
+.tw__foot button.is-primary { background: #F6CB2C; border-color: #DDB01C; font-weight: 600; }
+
+/* ── Small screens: a sheet, not a rail ───────────────────────── */
+
+@media (max-width: 46rem) {
+  .tw { top: auto; bottom: 0; height: auto; align-items: flex-end; flex-direction: column; }
+  .tw__toggle {
+    align-self: flex-end;
+    margin-right: 0.6rem;
+    writing-mode: horizontal-tb;
+    padding: 0.5em 0.9em;
+    border: 1px solid var(--tw-line);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+  }
+  .tw__panel { width: 100vw; max-width: none; max-height: 72svh; border-left: 0; border-top: 1px solid var(--tw-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw * { transition: none !important; }
+}

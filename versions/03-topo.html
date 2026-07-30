@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>03 · Topo — Albert Wang for Hogtown Boulders</title>
+<meta name="description" content="Albert Wang: Toronto-Montréal climber, content creator, and product builder. A creative application for Hogtown Boulders.">
+
+<!-- DIRECTION CONTRACT · 03 TOPO
+  THESIS: The application is drawn as a climbing topo — a route with numbered problems.
+    Refuses the neutral portfolio scroll; the page belongs to the reader's own sport.
+  OWN-WORLD: Graphite ground under a cobalt contour field, a drawn route line down the
+    left gutter with station markers, mono survey labels, hairline map furniture.
+  STORY: A gym reader recognises a topo instantly, climbs the route section by section,
+    and finds the belay — the email — at the top-out.
+  FIRST VIEWPORT: Full-bleed contour terrain, hazed at the horizon. One calm sentence
+    at display scale over it. Route line begins at the lower left and the first station
+    marker sits beside the primary action.
+  FORM: Route topo, rank 3 of 5, staged as a single continuous climb with stations.
+    User-pinned world from field-notes.html; no seed roll (all five ship for review).
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="03-topo.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="top__name" href="#hero">Albert Wang</a>
+  <span class="top__coord">43.6532° N · 79.3832° W</span>
+  <a class="top__cta" href="mailto:albertwang2187@gmail.com">Email me</a>
+</header>
+
+<!-- The route line. Fixed to the left gutter; drawn as you descend. -->
+<div class="route" aria-hidden="true">
+  <svg class="route__svg" viewBox="0 0 60 1000" preserveAspectRatio="none">
+    <path class="route__ghost" d="M30 0 C 12 120, 48 210, 30 320 S 8 470, 30 580 S 52 730, 28 840 S 14 950, 30 1000"/>
+    <path id="routeLine" class="route__live" d="M30 0 C 12 120, 48 210, 30 320 S 8 470, 30 580 S 52 730, 28 840 S 14 950, 30 1000"/>
+  </svg>
+  <span class="route__climber" id="routeClimber"></span>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero: the wall ───────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="terrain" aria-hidden="true">
+      <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <path id="ct" d="M0,-100 C 60,-96 104,-52 100,-6 C 96,44 44,96 -8,100 C -60,104 -100,52 -100,4 C -100,-52 -58,-104 0,-100 Z"/>
+        </defs>
+        <g class="terrain__set" transform="translate(760 470)">
+          <use href="#ct" transform="scale(0.6)"/>
+          <use href="#ct" transform="scale(1.05)"/>
+          <use href="#ct" transform="scale(1.5)"/>
+          <use href="#ct" transform="scale(1.95)"/>
+          <use href="#ct" transform="scale(2.4)"/>
+          <use href="#ct" transform="scale(2.85)"/>
+          <use href="#ct" transform="scale(3.3)"/>
+          <use href="#ct" transform="scale(3.75)"/>
+        </g>
+        <g class="terrain__set terrain__set--far" transform="translate(240 560)">
+          <use href="#ct" transform="scale(0.5)"/>
+          <use href="#ct" transform="scale(0.95)"/>
+          <use href="#ct" transform="scale(1.4)"/>
+          <use href="#ct" transform="scale(1.85)"/>
+          <use href="#ct" transform="scale(2.3)"/>
+          <use href="#ct" transform="scale(2.75)"/>
+        </g>
+        <!-- Problem markers scattered on the wall, the way a topo pins a line -->
+        <g class="terrain__pins">
+          <circle cx="742" cy="430" r="4"/><circle cx="800" cy="392" r="3"/>
+          <circle cx="712" cy="360" r="3"/><circle cx="836" cy="452" r="3"/>
+          <circle cx="248" cy="530" r="3"/><circle cx="196" cy="498" r="3"/>
+        </g>
+      </svg>
+      <div class="terrain__haze"></div>
+    </div>
+
+    <div class="hero__inner">
+      <p class="survey">Sheet 01 · A creative application for Hogtown Boulders</p>
+      <h1>I make climbing content people actually <em>watch</em>.</h1>
+      <p class="hero__sub">
+        I'm Albert, a Toronto–Montreal climber, content creator, and product
+        builder. I make websites, short-form videos, and animation for the
+        climbing world.
+      </p>
+      <div class="hero__act">
+        <a class="btn btn--signal" href="#reel">Start the route</a>
+        <a class="btn btn--ghost" href="#hogtown">Why Hogtown</a>
+      </div>
+    </div>
+
+    <div class="hero__legend">
+      <span><b>Base</b>Toronto · Montréal</span>
+      <span><b>Discipline</b>Content · Web · Motion</span>
+      <span><b>Status</b><i class="live"></i>Available</span>
+    </div>
+  </section>
+
+  <!-- ── Station 01 · reel ────────────────────────────────────── -->
+  <section class="pitch" id="reel" data-reveal>
+    <div class="pitch__mark"><span>01</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 01 · showreel</p>
+      <figure class="frame">
+        <div class="well well--16x9 frame__well">
+          <div class="well__note"><span class="well__play" aria-hidden="true"></span><b>Showreel</b><i>16:9 master cut — replace this well</i></div>
+        </div>
+        <figcaption>Master cut — climbing, interface, and motion.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Station 02 · capability ──────────────────────────────── -->
+  <section class="pitch" id="brings" data-reveal>
+    <div class="pitch__mark"><span>02</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 02 · what I bring</p>
+      <h2>Three things this role needs.</h2>
+
+      <div class="problems">
+        <article class="problem">
+          <header><span class="problem__n">a</span><h3>I understand the audience</h3></header>
+          <p>
+            I'm an active climber, so I know the humour, the community, the
+            progression, and the moves that make climbers stop scrolling, like a
+            clean lache or a paddle dyno.
+          </p>
+        </article>
+        <article class="problem">
+          <header><span class="problem__n">b</span><h3>I can produce the content, start to finish</h3></header>
+          <p>I take a clip from first idea to posted on my own: shoot, edit, caption, publish, and iterate on what works.</p>
+          <ul class="beta">
+            <li>Concepts</li><li>Filming</li><li>Lighting</li><li>Camera</li>
+            <li>B-roll</li><li>Editing</li><li>Animation</li><li>Captions</li>
+            <li>Publishing</li><li>Iteration</li>
+          </ul>
+        </article>
+        <article class="problem">
+          <header><span class="problem__n">c</span><h3>I design beyond social</h3></header>
+          <p>
+            I designed and built the whole CruxCoach suite: the web app, the iOS app,
+            and the landing page. Not just the colours, but the structure, copy, UX,
+            interaction, animation, and the front-end build.
+          </p>
+          <ul class="beta">
+            <li>Web design</li><li>UX design</li><li>iOS + web</li>
+            <li>Responsive layout</li><li>Product positioning</li><li>Copy</li>
+            <li>Interaction design</li><li>Front-end build</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Station 03 · survey (proof) ──────────────────────────── -->
+  <section class="pitch" id="proof" data-reveal>
+    <div class="pitch__mark"><span>03</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 03 · survey</p>
+      <h2>A real body of work,<br>not one lucky post.</h2>
+
+      <!-- Four survey stations on a level traverse. The baseline is flat on
+           purpose: these are four separate measures, not a trend. -->
+      <div class="traverse">
+        <div class="traverse__line" aria-hidden="true"></div>
+        <ul class="stations">
+          <li><span class="stations__pin" aria-hidden="true"></span><b>3.5M+</b><i>Organic views</i></li>
+          <li><span class="stations__pin" aria-hidden="true"></span><b>55</b><i>Climbing posts</i></li>
+          <li><span class="stations__pin" aria-hidden="true"></span><b>64K</b><i>Average views / post</i></li>
+          <li><span class="stations__pin" aria-hidden="true"></span><b>~200</b><i>New followers</i></li>
+        </ul>
+      </div>
+      <p class="survey survey--meta">One platform · November–June · No paid promotion</p>
+
+      <blockquote class="beta-note">
+        The biggest lesson wasn't how to go viral. It was how to turn a vague idea
+        into a clear visual premise a climber understands in the first two seconds.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── Station 04 · selected ───────────────────────────────── -->
+  <section class="pitch" data-reveal>
+    <div class="pitch__mark"><span>04</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 04 · selected problems</p>
+      <h2>Climbing content, built to land.</h2>
+      <div class="grid4">
+        <article class="card">
+          <div class="well well--9x16 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>04a</b><i>9:16 — replace</i></div></div>
+          <h3>Most-watched climb</h3><p>My best-performing climbing video.</p>
+        </article>
+        <article class="card">
+          <div class="well well--9x16 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>04b</b><i>9:16 — replace</i></div></div>
+          <h3>Climbing humour</h3><p>A joke every climber gets in the first two seconds.</p>
+        </article>
+        <article class="card">
+          <div class="well well--9x16 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>04c</b><i>9:16 — replace</i></div></div>
+          <h3>Community moment</h3><p>The kind of gym moment people tag their friends in.</p>
+        </article>
+        <article class="card">
+          <div class="well well--9x16 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>04d</b><i>9:16 — replace</i></div></div>
+          <h3>Beginner-friendly</h3><p>Making a hard-looking move feel doable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Station 05 · CruxCoach ──────────────────────────────── -->
+  <section class="pitch" id="cruxcoach" data-reveal>
+    <div class="pitch__mark"><span>05</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 05 · case study</p>
+      <h2>CruxCoach</h2>
+      <div class="case">
+        <div class="case__shots">
+          <div class="well well--16x10 frame__well"><div class="well__note"><b>Desktop</b><i>16:10 — replace</i></div></div>
+          <div class="well well--9x16 frame__well frame__well--phone"><div class="well__note"><b>Mobile</b><i>9:16 — replace</i></div></div>
+        </div>
+        <div class="case__copy">
+          <h3>A climbing training app, built to feel like a game.</h3>
+          <p>
+            The landing page opens on three words, &ldquo;Make ___ Addictive,&rdquo;
+            with a typewriter cycling through hangboarding, stretching, and technique
+            drills. Below it, a Pokémon-style dialog box and a six-stat hexagon radar
+            show what the app does. I designed and built the whole suite: the web app,
+            the iOS app, and this landing page.
+          </p>
+          <ul class="beta-list">
+            <li>Product &amp; UX design across web and iOS</li>
+            <li>Landing-page structure, copy &amp; positioning</li>
+            <li>Interaction &amp; animation: typewriter, radar demo, game UI</li>
+            <li>Responsive front-end build</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="https://cruxcoach.app" target="_blank" rel="noopener">Visit cruxcoach.app ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Station 06 · motion ─────────────────────────────────── -->
+  <section class="pitch" data-reveal>
+    <div class="pitch__mark"><span>06</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 06 · motion</p>
+      <h2>Movement, on purpose.</h2>
+      <div class="grid2">
+        <article class="card">
+          <div class="well well--16x9 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>06a</b><i>16:9 — replace</i></div></div>
+          <h3>Interface animation</h3><p>The typewriter, radar demo, and game UI from CruxCoach, animated.</p>
+        </article>
+        <article class="card">
+          <div class="well well--16x9 frame__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>06b</b><i>16:9 — replace</i></div></div>
+          <h3>Animation in my edits</h3><p>Keyframed text and effects that keep a climbing clip moving.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Station 07 · the crux ───────────────────────────────── -->
+  <section class="pitch pitch--crux" id="hogtown" data-reveal>
+    <div class="pitch__mark pitch__mark--crux"><span>07</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 07 · the crux</p>
+      <h2 class="crux__h">Why Hogtown</h2>
+      <p class="crux__p">
+        Good gym content is more than holds and class times. It's the regulars, the
+        inside jokes, the projects people are stuck on, and the sends that get the
+        whole room cheering. That's the stuff I already notice, and I'd care about
+        getting it right for Hogtown.
+      </p>
+      <ul class="beta beta--crux">
+        <li>Member &amp; staff stories</li><li>Route-setting content</li>
+        <li>Climbing humour</li><li>Beginner-friendly series</li>
+        <li>Event recaps</li><li>A stronger website</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Station 08 · about ──────────────────────────────────── -->
+  <section class="pitch" data-reveal>
+    <div class="pitch__mark"><span>08</span></div>
+    <div class="pitch__body">
+      <p class="survey">Station 08 · climber</p>
+      <div class="about">
+        <div class="well well--4x5 frame__well"><div class="well__note"><b>Portrait</b><i>4:5 — replace</i></div></div>
+        <div>
+          <h2>About Albert</h2>
+          <p>
+            I'm a Toronto–Montreal climber and the builder behind CruxCoach. I like
+            the whole arc of a piece: finding an idea worth filming, shooting it,
+            cutting it, and paying attention to what actually lands with people.
+          </p>
+          <p>I can film, edit, design, and ship a project on my own, and I move fast once I have a direction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Top-out ─────────────────────────────────────────────── -->
+  <section class="pitch pitch--out" id="contact" data-reveal>
+    <div class="pitch__mark pitch__mark--out"><span>✓</span></div>
+    <div class="pitch__body">
+      <p class="survey">Top-out · contact</p>
+      <h2 class="out__h">Let's talk.</h2>
+      <p class="out__line">I'd like to help shape what Hogtown looks and sounds like online.</p>
+      <dl class="ledger">
+        <div><dt>Email</dt><dd><a href="mailto:albertwang2187@gmail.com">albertwang2187@gmail.com</a></dd></div>
+        <div><dt>Résumé</dt><dd><span class="pending">Résumé (PDF) — to add</span></dd></div>
+        <div><dt>CruxCoach</dt><dd><a href="https://cruxcoach.app" target="_blank" rel="noopener">cruxcoach.app ↗</a></dd></div>
+        <div><dt>Social</dt><dd><span class="pending">@walbedilo — link to add</span></dd></div>
+      </dl>
+      <a class="btn btn--signal btn--lg" href="mailto:albertwang2187@gmail.com">Email Albert</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Albert Wang</span>
+  <span>Sheet 01 · Creative application · Hogtown Boulders</span>
+  <a href="mailto:albertwang2187@gmail.com">albertwang2187@gmail.com</a>
+</footer>
+
+<div class="standalone-bar">
+  <span>Build 03 · Topo</span>
+  <a href="../index.html">All five ↗</a>
+</div>
+
+<script>
+(function () {
+  if (window.self === window.top) document.body.classList.add('standalone');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // Signature interaction: the route draws itself as you climb the page,
+  // and a marker rides the line. One rAF-batched scroll handler, no layout thrash.
+  var line = document.getElementById('routeLine');
+  var climber = document.getElementById('routeClimber');
+  if (line && !reduce) {
+    var len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+      line.style.strokeDashoffset = len * (1 - p);
+      var pt = line.getPointAtLength(len * p);
+      climber.style.top = (pt.y / 1000 * 100) + '%';
+      climber.style.left = (pt.x / 60 * 100) + '%';
+      climber.style.opacity = p > 0.005 ? '1' : '0';
+    };
+    var onScroll = function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  } else if (line) {
+    line.style.strokeDashoffset = 0;
+  }
+})();
+</script>
+</body>
+</html>

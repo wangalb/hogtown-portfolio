@@ -1,0 +1,706 @@
+/* 07 · TELEMETRY — 04 Broadcast × 02 Specimen, Broadcast-led. Warm ground.
+ *
+ * The structure is unchanged: a lit product shot with the teardown drawn over it,
+ * Broadcast staging carrying the page, Specimen's rigor arriving as leader lines,
+ * callout stamps and FIG numbers.
+ *
+ * What changed is the room. This was a dark studio with a cobalt key light. It is
+ * now a cream-walled gym in daylight — same rig, same instruments, lights up. The
+ * translation is physical, not a token swap: a key light in a black room becomes
+ * sun falling across a wall, plates that glowed now cast shadows, and the panels
+ * read as objects bolted to the wall rather than screens floating in a void.
+ *
+ * System colour: cyan (diagrams, links). Signal: coral (live, callouts).
+ * Activation: pear (the one thing to press).
+ */
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+  /* Tighter than common.css's 1.6. Figtree's large x-height carries it, and the
+     smaller type scale needs the lines closer or the page turns into a ladder. */
+  line-height: 1.4;
+}
+
+/* The wall's tooth. Fixed, so it does not swim under scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--tooth);
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+/* Daylight, not a key light. The pointer moves the sun across the wall: a warm
+   bloom where the cursor is, and a broad wash falling from the top-left the way
+   a high window lights a room. Both are pear-tinted and very weak — on cream,
+   anything stronger stops being light and becomes a stain. */
+.key-light {
+  --mx: 64%; --my: 24%;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* On ivory there is no headroom left to add light with — anything lighter than
+     the paper is the paper. So these washes are barely darker and much warmer:
+     they read as the colour of sunlight rather than as a brighter patch. Painting
+     them light instead would put two grey smudges on the wall. */
+  background:
+    radial-gradient(40rem 32rem at var(--mx) var(--my), oklch(94% 0.085 92 / 0.34), transparent 70%),
+    radial-gradient(78rem 52rem at 18% -8%, oklch(96% 0.055 95 / 0.50), transparent 72%);
+  transition: background 400ms linear;
+}
+
+/* ── The landing plate ────────────────────────────────────────────────────────
+ * The generated hold photograph, living in the background of the first viewport
+ * rather than inside the reel well. It sits behind the copy and scrolls away with
+ * it — a place, not a poster.
+ *
+ * The veil is stacked background layers rather than a mask: the cream gradients
+ * are painted from the page's own paper colour, so the photograph dissolves into
+ * the wall instead of into a slightly-wrong grey. `image-set()` picks the format,
+ * with a plain url() declaration first for anything that cannot parse `type()`.
+ */
+.plate {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100svh;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+
+  background-image:
+    linear-gradient(180deg, transparent 52%, var(--color-paper) 97%),
+    linear-gradient(95deg,
+      var(--color-paper) 16%,
+      color-mix(in oklch, var(--color-paper) 74%, transparent) 44%,
+      color-mix(in oklch, var(--color-paper) 14%, transparent) 76%,
+      transparent 93%),
+    url("../assets/hero/hold-01.jpg");
+  background-image:
+    linear-gradient(180deg, transparent 52%, var(--color-paper) 97%),
+    linear-gradient(95deg,
+      var(--color-paper) 16%,
+      color-mix(in oklch, var(--color-paper) 74%, transparent) 44%,
+      color-mix(in oklch, var(--color-paper) 14%, transparent) 76%,
+      transparent 93%),
+    image-set(
+      url("../assets/hero/hold-01.avif") type("image/avif"),
+      url("../assets/hero/hold-01.webp") type("image/webp"),
+      url("../assets/hero/hold-01.jpg")  type("image/jpeg"));
+
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, 74% 46%;
+}
+
+.hud, main, .foot { position: relative; z-index: 1; }
+
+/* ── HUD ──────────────────────────────────────────────────────── */
+
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  height: 3.25rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--color-rule);
+  background: color-mix(in oklch, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(14px);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.hud__name {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-ink);
+}
+.hud__nav { display: flex; gap: var(--space-lg); margin-left: auto; }
+.hud__nav a { transition: color var(--dur-fast) var(--ease-out); }
+.hud__nav a:hover { color: var(--color-ink); }
+.hud__cta {
+  padding: 0.4em 1em;
+  border-radius: var(--radius-pill);
+  background: var(--color-pear);
+  color: var(--color-ink);
+  box-shadow: 0 2px 0 0 var(--color-pear-edge);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.hud__cta:hover { transform: translateY(-1px); box-shadow: 0 3px 0 0 var(--color-pear-edge); }
+.hud__cta:active { transform: translateY(2px); box-shadow: 0 0 0 0 var(--color-pear-edge); }
+@media (max-width: 64rem) { .hud__nav { display: none; } .hud__cta { margin-left: auto; } }
+
+/* ── Atoms ────────────────────────────────────────────────────── */
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+h1, h2, h3 { color: var(--color-ink); text-wrap: balance; }
+h1 {
+  margin-top: var(--space-lg);
+  font-size: clamp(2.461rem, 4.708vw, 4.28rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h1 em { font-family: var(--font-display); font-style: normal; font-weight: 400; }
+/* The pear underline from the archived page: a highlighter stroke sitting under
+   the one word the sentence turns on. It is the warmest gesture the old page had
+   and the cheapest to keep honest — it marks emphasis, never a link. */
+h1 em {
+  background-image: linear-gradient(var(--color-pear) 0 0);
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 84%;
+}
+h2 {
+  margin-top: var(--space-md);
+  font-size: clamp(1.712rem, 3.103vw, 2.675rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.015em; }
+p { max-width: 71ch; line-height: 1.4; }
+
+.dot {
+  flex: none;
+  width: 0.4rem; height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-coral);
+  box-shadow: 0 0 0 3px oklch(65.5% 0.215 25 / 0.16);
+  animation: blink 2.6s var(--ease-in-out) infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.ok { display: inline-flex; align-items: center; gap: 0.45em; font-weight: 500; color: var(--color-coral-deep); }
+
+/* The archive's button: a solid slab with a hard bottom edge that compresses when
+   pressed. It is the one piece of the old page that was pure personality, and a
+   flat rectangle in its place is most of what made the dark builds feel cold. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.8em 1.6em;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background-color var(--dur-short) var(--ease-out);
+}
+.btn--live {
+  background: var(--color-pear);
+  box-shadow: 0 4px 0 0 var(--color-pear-edge);
+}
+.btn--live:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--color-pear-edge); }
+.btn--live:active { transform: translateY(3px); box-shadow: 0 1px 0 0 var(--color-pear-edge); transition-duration: 70ms; }
+
+/* Its outline is the only thing that makes it a button, which puts it under WCAG
+   1.4.11 at 3:1 — a job the decorative hairline colour has never been able to do. */
+.btn--ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-edge);
+}
+.btn--ghost:hover { background: var(--color-paper-2); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.btn--ghost:focus-visible { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.btn--ghost:active { transform: translateY(2px); transition-duration: 70ms; }
+
+.btn--sm { padding: 0.6em 1.2em; }
+.btn--lg { padding: 1em 2.1em; font-size: var(--text-base); }
+
+.set { display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem; margin-top: var(--space-lg); }
+.set li {
+  padding: 0.28em 0.7em;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
+}
+
+/* Arrival, Telemetry: the rig lands, then its instruments come up on it. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  filter: blur(3px);
+  transition: opacity 820ms var(--ease-out), transform 820ms var(--ease-out), filter 820ms var(--ease-out);
+}
+.js [data-reveal] .panel__fig, .js [data-reveal] .instrument__head {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out) 320ms;
+}
+.js [data-reveal].is-in .panel__fig,
+.js [data-reveal].is-in .instrument__head { opacity: 1; }
+
+/* ── Stage ────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: var(--space-3xl);
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: var(--space-3xl) var(--gutter) var(--space-4xl);
+  min-height: calc(100svh - 3.25rem);
+  overflow: hidden;
+}
+.stage__sub {
+  margin-top: var(--space-lg);
+  max-width: 40ch;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+.stage__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+.telemetry {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+.telemetry i {
+  display: block;
+  font-style: normal;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.telemetry .dot { display: inline-block; margin: 0; }
+.telemetry__clock { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--color-faint); }
+
+/* ── The rig: panel + leader lines + callouts ─────────────────── */
+
+.rig { position: relative; }
+
+.callouts { position: absolute; inset: 0; pointer-events: none; }
+.callout {
+  position: absolute;
+  width: 12.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+  background: color-mix(in oklch, var(--color-paper) 86%, transparent);
+  backdrop-filter: blur(3px);
+  box-shadow: var(--shadow-lift);
+}
+.callout i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  display: block;
+  color: var(--color-coral-deep);
+  letter-spacing: 0.16em;
+}
+.callout b {
+  display: block;
+  margin: 0.15rem 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+/* Leader lines are drawn from the callout itself, not from a separate overlay.
+   An overlay has to be kept in registration with the boxes at every width and
+   silently loses that alignment; a pseudo-element cannot drift. */
+.callout::after {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  width: 3.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-coral), var(--color-rule-strong));
+}
+/* The coral rule marks the edge the leader springs from, so it follows the geometry
+   rather than sitting on the left of every box. A and B are left of the panel and
+   point right; C is inside the panel's right edge and points left. A uniform
+   left-hand accent bar would be decoration wearing a drafting costume — and on the
+   phone, where the leaders are hidden entirely, it would be nothing but that. */
+.callout--a, .callout--b { border-right: 1px solid var(--color-coral); }
+.callout--c { border-left: 1px solid var(--color-coral); }
+
+.callout--a::after, .callout--b::after { left: 100%; }
+.callout--c::after {
+  right: 100%;
+  background: linear-gradient(270deg, var(--color-coral), var(--color-rule-strong));
+}
+
+.callout--a { top: 5%;  left: -12%; }
+.callout--b { top: 45%; left: -16%; }
+/* Sits inside the frame's right edge: outside it there is only the page gutter,
+   and the stage clips. */
+.callout--c { bottom: 5%; right: 4%; }
+
+/* ── Panels ───────────────────────────────────────────────────── */
+
+.panel { position: relative; transform-style: preserve-3d; }
+.panel__well {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  box-shadow:
+    inset 0 0 0 1px var(--color-rule-strong),
+    var(--shadow-plate);
+  transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out);
+}
+
+.panel__fig {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-paper) 88%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.panel--hero { perspective: 1400px; }
+.panel--hero .panel__well { transform: rotateY(-7deg) rotateX(2deg); }
+.panel--hero:hover .panel__well { transform: rotateY(-3.5deg) rotateX(1deg); }
+
+/* On cream there is nothing for a glow to glow against. The halo becomes the
+   shadow the panel throws onto the wall behind it — same job, right physics. */
+.panel__glow {
+  position: absolute;
+  inset: 2% -4% -8% -2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(60% 0.06 70 / 0.28), transparent 76%);
+  filter: blur(30px);
+  z-index: -1;
+}
+
+.panel__tag {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.panel__tag span { display: flex; align-items: center; gap: 0.45em; }
+
+.panel__cap { margin-top: var(--space-md); font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.panel__cap b {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin-bottom: 0.15rem;
+}
+
+/* ── Bays ─────────────────────────────────────────────────────── */
+
+.bay { max-width: var(--shell); margin-inline: auto; padding: var(--space-4xl) var(--gutter) 0; }
+.bay__head { margin-bottom: var(--space-2xl); }
+
+.instruments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.instrument {
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-lift);
+}
+.instrument__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-md);
+}
+.ch { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.16em; color: var(--color-coral-deep); }
+.instrument__fig { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; color: var(--color-faint); }
+.instrument h3 { margin: var(--space-md) 0 var(--space-sm); }
+.instrument p { font-size: var(--text-sm); color: var(--color-muted); }
+.instrument .set li { background: var(--color-paper); }
+
+.dia { width: 100%; height: auto; color: var(--color-rule-strong); overflow: visible; }
+.dia__hot { color: var(--color-cyan-deep); stroke: var(--color-cyan-deep); }
+.dia__t { fill: var(--color-muted); font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.08em; }
+
+/* ── Gauge (numbers, sign-off) ────────────────────────────────── */
+
+.gauge {
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+.gauge__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+  background: color-mix(in oklch, var(--color-paper-2) 88%, var(--color-coral) 12%);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--color-coral-deep);
+}
+.gauge__span { margin-left: auto; color: var(--color-muted); }
+.gauge--signoff { max-width: 42rem; margin-top: var(--space-xl); }
+
+.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.data th, .data td {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: baseline;
+}
+.data tbody tr:last-child th, .data tbody tr:last-child td { border-bottom: 0; }
+.data thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.data tbody th { font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); width: 42%; }
+.data tbody td { font-size: var(--text-lg); font-weight: 600; color: var(--color-ink); letter-spacing: -0.02em; }
+.data tbody td:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-faint);
+  text-align: right;
+}
+.data--contact tbody td { font-size: var(--text-sm); font-weight: 400; overflow-wrap: anywhere; }
+.data--contact tbody td:last-child { text-align: left; font-family: var(--font-body); }
+.data--contact tbody th { width: 8rem; }
+
+.line {
+  max-width: 38ch;
+  margin: var(--space-3xl) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.712rem, 3.21vw, 2.675rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.link { color: var(--color-cyan-deep); border-bottom: 1px solid oklch(48% 0.145 240 / 0.35); }
+.link:hover { border-bottom-color: var(--color-cyan-deep); }
+.pending { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--color-faint); }
+
+/* ── Racks / case ─────────────────────────────────────────────── */
+
+.rack-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); perspective: 1600px; }
+.rack-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.panel--v .panel__well { transform: rotateY(-6deg); }
+.rack-4 .panel:nth-child(even) { margin-top: var(--space-xl); }
+.rack-4 .panel:hover .panel__well { transform: rotateY(0) translateZ(1.5rem); }
+
+.case { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+.case__set { display: grid; gap: var(--space-lg); perspective: 1400px; }
+.panel--wide .panel__well { transform: rotateY(-5deg) rotateX(2deg); }
+.panel--phone { width: 52%; }
+.panel--phone .panel__well { transform: rotateY(-8deg); }
+.case__copy h3 { margin-bottom: var(--space-md); font-size: var(--text-lg); }
+.case__copy p { color: var(--color-muted); }
+
+.credits { margin: var(--space-lg) 0 var(--space-xl); }
+.credits > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--color-rule);
+}
+.credits dt { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-faint); }
+.credits dd { margin: 0; font-size: var(--text-sm); color: var(--color-ink-soft); }
+
+/* ── Feature / about / sign-off ───────────────────────────────── */
+
+/* The one drenched room. On cream this is the gym's yellow wall, and it is where
+   the page stops being a spec sheet and says why it wants the job. */
+/* The card keeps a gutter on both sides at every width. Left at `max-width: shell`
+   it went edge-to-edge on any viewport narrower than the shell, and a rounded card
+   whose corners touch the window reads as a layout accident rather than a panel.
+   Its own side padding is deliberately not the page gutter: this is a pulled-out
+   panel, so its text indents further than the bays around it. */
+.feature {
+  position: relative;
+  max-width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin: var(--space-4xl) auto 0;
+  padding: var(--space-4xl) clamp(1.5rem, 4vw, 4.5rem);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-paper) 84%, var(--color-pear) 16%);
+}
+.feature__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(62% 92% at 18% 46%, oklch(88% 0.14 92 / 0.55), transparent 72%);
+  pointer-events: none;
+}
+.feature > * { position: relative; }
+.feature__h {
+  margin-top: var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(2.782rem, 6.42vw, 5.35rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.feature .stamp { color: var(--color-pear-deep); }
+.feature__p { margin-top: var(--space-lg); max-width: 56ch; font-size: var(--text-md); color: var(--color-ink); }
+.set--feature { margin-top: var(--space-xl); }
+.set--feature li { background: color-mix(in oklch, var(--color-paper) 72%, transparent); color: var(--color-ink); }
+
+.about { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.about h2 { margin: var(--space-md) 0 var(--space-lg); }
+.about p { color: var(--color-muted); }
+.about p + p { margin-top: var(--space-md); }
+.panel--portrait .panel__well { transform: rotateY(-6deg); }
+
+.signoff__h {
+  margin-top: var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(2.996rem, 7.49vw, 5.564rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.signoff__line { margin-top: var(--space-md); font-size: var(--text-md); color: var(--color-muted); }
+#contact .btn--lg { margin-top: var(--space-xl); }
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: var(--shell);
+  margin: var(--space-4xl) auto 0;
+  padding: var(--space-lg) var(--gutter) var(--space-3xl);
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.foot span:first-child { display: flex; align-items: center; gap: 0.5em; }
+.foot a { color: var(--color-muted); }
+.foot a:hover { color: var(--color-ink); }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+
+@media (max-width: 74rem) {
+  .callout { width: 10.5rem; }
+  .callout--a { left: -6%; }
+  .callout--b { left: -8%; }
+  .callout--c { right: 3%; }
+  .callout::after { width: 2rem; }
+}
+
+@media (max-width: 66rem) {
+  .rack-4 { grid-template-columns: repeat(2, 1fr); }
+  .instruments { grid-template-columns: 1fr; }
+  .instrument .dia { max-width: 22rem; }
+}
+
+@media (max-width: 62rem) {
+  /* One column, so the copy now runs across the whole plate rather than beside it.
+     The veil turns top-down and the photograph keeps only the bottom of the frame,
+     under the buttons rather than under the sentence. */
+  .plate {
+    height: 88svh;
+    background-image:
+      linear-gradient(180deg,
+        var(--color-paper) 34%,
+        color-mix(in oklch, var(--color-paper) 72%, transparent) 62%,
+        color-mix(in oklch, var(--color-paper) 55%, transparent) 86%,
+        var(--color-paper) 100%),
+      url("../assets/hero/hold-01-1280.jpg");
+    background-image:
+      linear-gradient(180deg,
+        var(--color-paper) 34%,
+        color-mix(in oklch, var(--color-paper) 72%, transparent) 62%,
+        color-mix(in oklch, var(--color-paper) 55%, transparent) 86%,
+        var(--color-paper) 100%),
+      image-set(
+        url("../assets/hero/hold-01-1280.avif") type("image/avif"),
+        url("../assets/hero/hold-01-1280.webp") type("image/webp"),
+        url("../assets/hero/hold-01-1280.jpg")  type("image/jpeg"));
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 68% 100%;
+  }
+
+  .stage { grid-template-columns: 1fr; gap: var(--space-2xl); min-height: 0; }
+  .panel--hero .panel__well { transform: none; }
+  /* Leader lines need room the phone does not have. The callouts become an
+     ordinary annotated list under the rig, which is what they always were. */
+  .callout::after { display: none; }
+  .callouts {
+    position: static;
+    display: grid;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    pointer-events: auto;
+  }
+  /* No leaders here, so nothing for the coral rule to spring from. The list is an
+     <ol> and its numbers already carry the structure. */
+  .callout { position: static; width: auto; backdrop-filter: none; }
+  .callout--a, .callout--b, .callout--c { border: 0; }
+  .case { grid-template-columns: 1fr; }
+  .panel--wide .panel__well, .panel--phone .panel__well { transform: none; }
+  .panel--phone { width: 64%; }
+}
+
+@media (max-width: 52rem) {
+  .rack-2 { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .panel--portrait { max-width: 17rem; }
+  .panel--portrait .panel__well { transform: none; }
+}
+
+@media (max-width: 40rem) {
+  .rack-4 { grid-template-columns: 1fr; }
+  .rack-4 .panel:nth-child(even) { margin-top: 0; }
+  .panel--v .panel__well { transform: none; }
+  .data th, .data td { padding-inline: var(--space-md); }
+  .data tbody th { width: 45%; }
+  .telemetry { gap: var(--space-lg); }
+  .telemetry__clock { margin-left: 0; }
+  .feature { padding-block: var(--space-3xl); }
+}

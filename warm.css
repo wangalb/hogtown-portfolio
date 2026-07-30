@@ -1,0 +1,152 @@
+/* warm.css · the Hogtown palette.
+ *
+ * The dark-field direction was argued from the use scene: video reads best on black.
+ * That argument lost to a stronger one — Hogtown Boulders is a cream-walled room full
+ * of coloured holds and loud people, and a near-black page describes a different gym.
+ * The Field Notes typography that survived that reversal did not survive the tuning
+ * pass; Gloock and Figtree replaced Instrument Serif and Geist at the rail.
+ *
+ * These values came out of tweaks.js — tuned by looking, then checked. Two were
+ * corrected on the way in; both corrections are noted where they land.
+ *
+ * Load order matters: tokens.css → common.css → warm.css → the build's own file.
+ * It overrides the shared token names rather than introducing parallel ones, so
+ * common.css turns warm with it instead of needing its own warm branch.
+ */
+
+:root {
+  /* ── Type ────────────────────────────────────────────────────────────────── */
+  --font-display: "Gloock", ui-serif, Georgia, serif;
+  --font-body:    "Figtree", ui-sans-serif, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, monospace;
+
+  /* Tuned to 86% of the board's scale. Figtree carries a large x-height, so it
+     holds together smaller than Geist did — but see the note at the foot of this
+     file about --text-xs, which is the one step that got tight. */
+  --text-xs:   0.585rem;
+  --text-sm:   0.705rem;
+  --text-base: 0.86rem;
+  --text-md:   1.015rem;
+  --text-lg:   1.29rem;
+  --text-xl:   1.72rem;
+  --text-2xl:  2.58rem;
+  --text-3xl:  3.827rem;
+
+  /* Space tightened to 95%, section rhythm opened to 118%. The page reads denser
+     inside a part and further apart between parts, which is the trade the rail
+     exists to let you make. */
+  --space-2xs: 0.238rem;
+  --space-xs:  0.475rem;
+  --space-sm:  0.712rem;
+  --space-md:  0.95rem;
+  --space-lg:  1.425rem;
+  --space-xl:  2.375rem;
+  --space-2xl: 3.8rem;
+  --space-3xl: 7.286rem;
+  --space-4xl: 11.21rem;
+
+  --radius-sm:   0.45rem;
+  --radius-md:   1.275rem;
+  --radius-card: 1.725rem;
+
+  /* ── Ground: ivory, the colour of the wall ───────────────────────────────── */
+  /* NOTE: oklch(99% 0.030 95) is outside sRGB and the browser clips it to #FFFCE6.
+     That is the colour that was approved, so it stays — but it means the warmth
+     dial is saturated here: at 99% lightness anything above about 0.028 chroma
+     renders identically. More warmth from this point has to come from lowering
+     paper lightness, not from raising chroma. */
+  --color-paper:       oklch(99% 0.030 95);    /* renders #FFFCE6 */
+  --color-paper-2:     oklch(96% 0.034 95);    /* raised plate */
+  --color-paper-3:     oklch(92.5% 0.040 92);  /* recessed well */
+  --color-void:        oklch(28% 0.020 62);    /* the one dark: ink plates, chips */
+
+  /* ── Ink: warm charcoal, not the cool navy the archive used ──────────────── */
+  --color-ink:         oklch(28% 0.020 62);    /* 14.2:1 on paper */
+  --color-ink-soft:    oklch(41% 0.020 62);    /*  8.6:1 */
+  --color-muted:       oklch(48% 0.020 66);    /*  6.4:1 */
+  /* CORRECTED from the tuned 52%. At 52% this measured 4.44:1 against paper-3 —
+     under the floor, and paper-3 is exactly where the small mono labels sit. One
+     percent darker clears it at 4.63:1 and is not a visible change. */
+  --color-faint:       oklch(51% 0.022 70);    /*  5.6:1 on paper · 4.6:1 on paper-3 */
+
+  --color-rule:        oklch(87.5% 0.038 92);
+  --color-rule-strong: oklch(79% 0.042 90);
+  /* ADDED. Hairlines above are decoration and may be faint, but a control whose
+     only boundary is a hairline is a different case: WCAG 1.4.11 wants 3:1 for
+     anything that identifies a UI component. rule-strong is 1.9:1 on paper and
+     always was — this is the colour .btn--ghost draws its edge with instead. */
+  --color-edge:        oklch(63% 0.030 80);    /*  3.4:1 on paper */
+
+  /* ── The holds ───────────────────────────────────────────────────────────── */
+  /* Punch pulled back to 67%, hues rotated warm: pear toward amber, cyan toward
+     teal, coral toward red. Every accent keeps a deepened twin, and the rule is
+     absolute — pear and coral at full chroma are surfaces to put ink on, never
+     inks to write with. */
+  --color-pear:        oklch(85.5% 0.111 75);
+  --color-pear-soft:   oklch(90% 0.087 78);
+  --color-pear-edge:   oklch(72% 0.104 71);    /* the button's hard bottom edge */
+  --color-pear-deep:   oklch(50% 0.080 61);
+
+  --color-cyan:        oklch(66% 0.107 212);
+  --color-cyan-deep:   oklch(48% 0.097 214);   /*  6.0:1 */
+
+  --color-coral:       oklch(65.5% 0.144 20);  /*  3.3:1 — legal as a graphic mark */
+  --color-coral-deep:  oklch(51% 0.131 20);    /*  6.0:1 */
+
+  --color-mint:        oklch(78% 0.101 150);
+
+  /* Aliases: the builds and the console still speak the dark world's vocabulary.
+     Rather than rename every reference, the two accent roles are re-pointed. */
+  --color-cobalt:      var(--color-cyan-deep);
+  --color-cobalt-soft: var(--color-cyan);
+  --color-ember:       var(--color-coral-deep);
+  --color-acid:        var(--color-pear);
+  --color-focus:       oklch(48% 0.097 214);
+  --color-success:     oklch(48% 0.130 150);
+  --color-error:       oklch(51% 0.131 20);
+
+  /* ── Material ────────────────────────────────────────────────────────────── */
+  /* Shadows fall warm rather than black — a neutral-grey shadow on ivory reads as
+     dirt — and at 80% of the depth they were tuned from. */
+  --shadow-lift:  0 0.15rem 0.4rem oklch(45% 0.030 70 / 0.048),
+                  0 0.9rem 2.2rem oklch(45% 0.040 70 / 0.08);
+  --shadow-plate: 0 0.2rem 0.5rem oklch(45% 0.030 70 / 0.056),
+                  0 1.6rem 3.4rem oklch(45% 0.045 70 / 0.112);
+
+  /* Paper tooth. A flat fill looks like an unpainted div; a gym wall has a grain
+     you can see from a metre away. One inline SVG, no request. */
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* ── Repairs to shared mechanics ──────────────────────────────────────────── */
+/* common.css was written against a dark ground and hardcodes three things that
+   invert badly on cream. They are corrected here, next to the reason. */
+
+/* Was cobalt-on-void: two dark values, unreadable. */
+::selection { background: var(--color-pear); color: var(--color-ink); }
+
+/* Was ink-on-void, which is now ink-on-ink. */
+.skip { color: var(--color-paper); background: var(--color-ink); }
+
+/* Was a near-black smoked-glass pill. The paper colour is mixed rather than
+   restated, so it cannot drift out of step with the page the next time the
+   ground moves — which is how a dozen stale copies of the old cream got into
+   this project the first time. */
+.standalone-bar {
+  border-color: var(--color-rule-strong);
+  background: color-mix(in oklch, var(--color-paper) 90%, transparent);
+  color: var(--color-ink-soft);
+}
+.standalone-bar a { color: var(--color-cyan-deep); }
+.standalone-bar a:hover { color: var(--color-ink); }
+
+/* The well is a recess in the wall, not a lit plate floating in a dark room. */
+.well__play { border-color: var(--color-rule-strong); }
+.well__play::after { border-left-color: var(--color-muted); }
+
+/* ── One open question ────────────────────────────────────────────────────────
+ * --text-xs lands at 9.4px and carries the mono labels: FIG stamps, the telemetry
+ * strip, table column heads, the footer. It is legible on a desktop display and
+ * it is small. If any of it turns out to be doing real work rather than setting
+ * a tone, raise this one step to ~0.66rem and leave the rest of the scale alone.
+ */

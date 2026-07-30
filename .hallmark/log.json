@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-07-25",
+    "macrostructure": "Catalogue",
+    "theme": "Midnight Field Notes",
+    "enrichment": "none (source screenshots are the artifact)",
+    "brief": "Ten inspiration references distilled into a visual direction board and Higgsfield image recipe"
+  },
+  {
     "date": "2026-07-21",
     "macrostructure": "Portfolio Grid (video-forward editorial scroll)",
     "theme": "Hum",
@@ -11,6 +18,6 @@
     "macrostructure": "Bento Grid",
     "theme": "Hum",
     "enrichment": "none",
-    "brief": "Albert Wang pitch site (first pass, superseded — wrongly named app CruxFlow)"
+    "brief": "Albert Wang pitch site (first pass, superseded · wrongly named app CruxFlow)"
   }
 ]

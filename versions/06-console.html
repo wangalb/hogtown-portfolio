@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>06 · Console — Albert Wang for Hogtown Boulders</title>
+<meta name="description" content="Albert Wang: Toronto-Montréal climber, content creator, and product builder. A creative application for Hogtown Boulders.">
+
+<!-- DIRECTION CONTRACT · 06 CONSOLE  (02 Specimen × 04 Broadcast — Specimen-led)
+  THESIS: A documentation sheet wired into a live rack. Keeps Specimen's indexed,
+    figure-numbered rigor and refuses its one weakness — that the work arrives late.
+  OWN-WORLD: Specimen's hairline gutters, FIG numbers, drawn diagrams and real tables,
+    rebuilt in Broadcast's materials: every media well is a lit panel with depth and
+    edge highlight, the index rail is a patch bay with live channel dots and a clock.
+  STORY: A reviewer reads an indexed argument while the work sits lit beside it the
+    whole way down, and signs off at the last row of the table.
+  FIRST VIEWPORT: Patch-bay rail left. Grey-into-white statement centre. The reel
+    already present at right as a tilted lit panel — the fix for Specimen's late reel.
+  FORM: Instrumented reference sheet. Specimen structure, Broadcast materials.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="06-console.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="key-light" aria-hidden="true"></div>
+
+<div class="rack">
+
+  <!-- ── Patch bay ──────────────────────────────────────────────── -->
+  <aside class="bay" aria-label="Contents">
+    <div class="bay__id">
+      <span class="bay__name">Albert Wang</span>
+      <span class="bay__role">Creative application<br>Hogtown Boulders</span>
+    </div>
+
+    <nav class="bay__nav">
+      <a href="#s0"><i>0.0</i><span>Statement</span></a>
+      <a href="#s1"><i>0.1</i><span>Audience</span></a>
+      <a href="#s2"><i>0.2</i><span>Production</span></a>
+      <a href="#s3"><i>0.3</i><span>Design</span></a>
+      <a href="#s4"><i>2.0</i><span>Measurement</span></a>
+      <a href="#s5"><i>3.0</i><span>Selected</span></a>
+      <a href="#s6"><i>4.0</i><span>CruxCoach</span></a>
+      <a href="#s7"><i>5.0</i><span>Motion</span></a>
+      <a href="#s8"><i>6.0</i><span>Hogtown</span></a>
+      <a href="#s9"><i>7.0</i><span>Contact</span></a>
+    </nav>
+
+    <div class="bay__foot">
+      <span class="bay__live"><i class="dot"></i>Available</span>
+      <time class="bay__clock" id="clock" aria-label="Current time">--:--:--</time>
+    </div>
+  </aside>
+
+  <!-- ── Sheet ──────────────────────────────────────────────────── -->
+  <main class="sheet" id="main">
+
+    <section class="row row--open" id="s0">
+      <div class="row__copy">
+        <p class="fig">FIG 0.0 — statement</p>
+        <h1 class="statement">
+          <b>I make climbing content people actually watch.</b>
+          I'm Albert, a Toronto–Montreal climber, content creator, and product
+          builder. I make websites, short-form videos, and animation for the
+          climbing world.
+        </h1>
+        <ul class="facts">
+          <li><i>Base</i>Toronto · Montréal</li>
+          <li><i>Practice</i>Content · Web · Motion</li>
+        </ul>
+        <a class="cta" href="mailto:albertwang2187@gmail.com">Email Albert <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <!-- The reel is present in the first viewport. That is this build's whole fix. -->
+      <figure class="panel panel--hero">
+        <div class="panel__glow" aria-hidden="true"></div>
+        <div class="well well--16x9 panel__well">
+          <div class="well__note"><span class="well__play" aria-hidden="true"></span><b>Showreel</b><i>16:9 master cut — replace this well</i></div>
+        </div>
+        <figcaption class="panel__tag"><span><i class="dot"></i>FIG 1.0 / REEL</span><span>Master cut</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- Three capabilities: Specimen's drawn figures, Broadcast's channel labels -->
+    <section class="row row--plate" id="s1" data-reveal>
+      <div class="plate">
+        <p class="fig">FIG 0.1</p>
+        <svg class="dia" viewBox="0 0 220 150" role="img" aria-label="Diagram: a feed of posts with one arresting frame">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="18" y="14" width="184" height="16" rx="2" opacity=".22"/>
+            <rect x="18" y="38" width="184" height="16" rx="2" opacity=".22"/>
+            <rect class="dia__hot" x="18" y="62" width="184" height="26" rx="2"/>
+            <rect x="18" y="96" width="184" height="16" rx="2" opacity=".22"/>
+            <rect x="18" y="120" width="184" height="16" rx="2" opacity=".22"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1" opacity=".5">
+            <path class="dia__hot" d="M8 75 h10"/><path class="dia__hot" d="M202 75 h10"/>
+          </g>
+          <text x="110" y="80" class="dia__t" text-anchor="middle">2.0 s</text>
+        </svg>
+      </div>
+      <div class="plate__copy">
+        <span class="ch">CH 01</span>
+        <h2>I understand the audience</h2>
+        <p>
+          I'm an active climber, so I know the humour, the community, the
+          progression, and the moves that make climbers stop scrolling, like a
+          clean lache or a paddle dyno.
+        </p>
+      </div>
+    </section>
+
+    <section class="row row--plate" id="s2" data-reveal>
+      <div class="plate">
+        <p class="fig">FIG 0.2</p>
+        <svg class="dia" viewBox="0 0 220 150" role="img" aria-label="Diagram: a production loop from shoot to iteration">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="34" cy="46" r="9" opacity=".45"/><circle cx="79" cy="46" r="9" opacity=".45"/>
+            <circle cx="124" cy="46" r="9" opacity=".45"/><circle class="dia__hot" cx="169" cy="46" r="9"/>
+            <path d="M43 46h27M88 46h27M133 46h27" opacity=".35"/>
+            <path class="dia__hot" d="M169 55v28a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8V55"/>
+            <path class="dia__hot" d="M30 60l4-6 4 6" stroke-linejoin="round"/>
+          </g>
+          <g class="dia__t" text-anchor="middle" font-size="7">
+            <text x="34" y="112">shoot</text><text x="79" y="112">edit</text>
+            <text x="124" y="112">publish</text><text x="169" y="112">measure</text>
+            <text x="101" y="132" opacity=".7">iterate</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plate__copy">
+        <span class="ch">CH 02</span>
+        <h2>I can produce the content, start to finish</h2>
+        <p>I take a clip from first idea to posted on my own: shoot, edit, caption, publish, and iterate on what works.</p>
+        <ul class="set">
+          <li>Concepts</li><li>Filming</li><li>Lighting</li><li>Camera</li>
+          <li>B-roll</li><li>Editing</li><li>Animation</li><li>Captions</li>
+          <li>Publishing</li><li>Iteration</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row row--plate" id="s3" data-reveal>
+      <div class="plate">
+        <p class="fig">FIG 0.3</p>
+        <svg class="dia" viewBox="0 0 220 150" role="img" aria-label="Diagram: three stacked product planes — web app, iOS app, landing page">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M110 22 182 52 110 82 38 52Z" opacity=".3"/>
+            <path d="M110 52 182 82 110 112 38 82Z" opacity=".45"/>
+            <path class="dia__hot" d="M110 82 182 112 110 142 38 112Z"/>
+            <path d="M38 52v30M182 52v30M38 82v30M182 82v30" opacity=".28"/>
+          </g>
+          <g class="dia__t" font-size="7">
+            <text x="192" y="55">web</text><text x="192" y="85">iOS</text><text x="192" y="115">page</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plate__copy">
+        <span class="ch">CH 03</span>
+        <h2>I design beyond social</h2>
+        <p>
+          I designed and built the whole CruxCoach suite: the web app, the iOS app,
+          and the landing page. Not just the colours, but the structure, copy, UX,
+          interaction, animation, and the front-end build.
+        </p>
+        <ul class="set">
+          <li>Web design</li><li>UX design</li><li>iOS + web</li>
+          <li>Responsive layout</li><li>Product positioning</li><li>Copy</li>
+          <li>Interaction design</li><li>Front-end build</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Specimen's table, wearing Broadcast's lower-third bar -->
+    <section class="row" id="s4" data-reveal>
+      <p class="fig">FIG 2.0 — organic performance</p>
+      <h2 class="row__h">A real body of work, not one lucky post.</h2>
+      <div class="readout">
+        <div class="readout__bar"><i class="dot"></i><span>ORGANIC · NO PAID PROMOTION</span><span class="readout__span">NOV – JUN</span></div>
+        <table class="data">
+          <caption class="vh">Organic social performance, one platform, November to June, no paid promotion</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Organic views</th><td>3.5 M+</td><td>Nov – Jun</td></tr>
+            <tr><th scope="row">Climbing posts</th><td>55</td><td>Nov – Jun</td></tr>
+            <tr><th scope="row">Average views / post</th><td>64 K</td><td>Across 55 posts</td></tr>
+            <tr><th scope="row">New followers</th><td>~200</td><td>Nov – Jun</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="pull">
+        The biggest lesson wasn't how to go viral. It was how to turn a vague idea
+        into a clear visual premise a climber understands in the first two seconds.
+      </blockquote>
+    </section>
+
+    <!-- Specimen's numbered plates, racked at Broadcast's depth -->
+    <section class="row" id="s5" data-reveal>
+      <p class="fig">FIG 3.0 — selected work</p>
+      <h2 class="row__h">Climbing content, built to land.</h2>
+      <div class="rack-4">
+        <figure class="panel panel--v">
+          <div class="well well--9x16 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>3.1</b><i>9:16 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Most-watched climb</b>My best-performing climbing video.</figcaption>
+        </figure>
+        <figure class="panel panel--v">
+          <div class="well well--9x16 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>3.2</b><i>9:16 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Climbing humour</b>A joke every climber gets in the first two seconds.</figcaption>
+        </figure>
+        <figure class="panel panel--v">
+          <div class="well well--9x16 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>3.3</b><i>9:16 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Community moment</b>The kind of gym moment people tag their friends in.</figcaption>
+        </figure>
+        <figure class="panel panel--v">
+          <div class="well well--9x16 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>3.4</b><i>9:16 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Beginner-friendly</b>Making a hard-looking move feel doable.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="row" id="s6" data-reveal>
+      <p class="fig">FIG 4.0 — case study</p>
+      <h2 class="row__h">CruxCoach</h2>
+      <div class="case">
+        <div class="case__copy">
+          <h3>A climbing training app, built to feel like a game.</h3>
+          <p>
+            The landing page opens on three words, &ldquo;Make ___ Addictive,&rdquo;
+            with a typewriter cycling through hangboarding, stretching, and technique
+            drills. Below it, a Pokémon-style dialog box and a six-stat hexagon radar
+            show what the app does. I designed and built the whole suite: the web app,
+            the iOS app, and this landing page.
+          </p>
+          <dl class="roles">
+            <div><dt>Design</dt><dd>Product &amp; UX across web and iOS</dd></div>
+            <div><dt>Page</dt><dd>Structure, copy &amp; positioning</dd></div>
+            <div><dt>Motion</dt><dd>Typewriter, radar demo, game UI</dd></div>
+            <div><dt>Build</dt><dd>Responsive front-end</dd></div>
+          </dl>
+          <a class="link" href="https://cruxcoach.app" target="_blank" rel="noopener">cruxcoach.app ↗</a>
+        </div>
+        <div class="case__set">
+          <figure class="panel panel--wide">
+            <div class="well well--16x10 panel__well"><div class="well__note"><b>4.1 Desktop</b><i>16:10 — replace</i></div></div>
+          </figure>
+          <figure class="panel panel--phone">
+            <div class="well well--9x16 panel__well"><div class="well__note"><b>4.2 Mobile</b><i>9:16 — replace</i></div></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="s7" data-reveal>
+      <p class="fig">FIG 5.0 — motion</p>
+      <h2 class="row__h">Movement, on purpose.</h2>
+      <div class="rack-2">
+        <figure class="panel">
+          <div class="well well--16x9 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>5.1</b><i>16:9 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Interface animation</b>The typewriter, radar demo, and game UI from CruxCoach, animated.</figcaption>
+        </figure>
+        <figure class="panel">
+          <div class="well well--16x9 panel__well"><div class="well__note"><span class="well__play" aria-hidden="true"></span><b>5.2</b><i>16:9 — replace</i></div></div>
+          <figcaption class="panel__cap"><b>Animation in my edits</b>Keyframed text and effects that keep a climbing clip moving.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="row row--why" id="s8" data-reveal>
+      <div class="why__wash" aria-hidden="true"></div>
+      <p class="fig">FIG 6.0 — the reason</p>
+      <h2 class="why__h">Why Hogtown</h2>
+      <p class="why__p">
+        Good gym content is more than holds and class times. It's the regulars, the
+        inside jokes, the projects people are stuck on, and the sends that get the
+        whole room cheering. That's the stuff I already notice, and I'd care about
+        getting it right for Hogtown.
+      </p>
+      <ul class="set set--why">
+        <li>Member &amp; staff stories</li><li>Route-setting content</li>
+        <li>Climbing humour</li><li>Beginner-friendly series</li>
+        <li>Event recaps</li><li>A stronger website</li>
+      </ul>
+    </section>
+
+    <section class="row" data-reveal>
+      <p class="fig">FIG 6.1 — about</p>
+      <div class="about">
+        <figure class="panel panel--portrait">
+          <div class="well well--4x5 panel__well"><div class="well__note"><b>Portrait</b><i>4:5 — replace</i></div></div>
+        </figure>
+        <div>
+          <h2 class="row__h">About Albert</h2>
+          <p>
+            I'm a Toronto–Montreal climber and the builder behind CruxCoach. I like
+            the whole arc of a piece: finding an idea worth filming, shooting it,
+            cutting it, and paying attention to what actually lands with people.
+          </p>
+          <p>I can film, edit, design, and ship a project on my own, and I move fast once I have a direction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="s9" data-reveal>
+      <p class="fig">FIG 7.0 — contact</p>
+      <h2 class="row__h">Let's talk.</h2>
+      <p class="lede">I'd like to help shape what Hogtown looks and sounds like online.</p>
+      <table class="data data--contact">
+        <caption class="vh">Contact details</caption>
+        <tbody>
+          <tr><th scope="row">Email</th><td><a class="link" href="mailto:albertwang2187@gmail.com">albertwang2187@gmail.com</a></td></tr>
+          <tr><th scope="row">Résumé</th><td><span class="pending">Résumé (PDF) — to add</span></td></tr>
+          <tr><th scope="row">CruxCoach</th><td><a class="link" href="https://cruxcoach.app" target="_blank" rel="noopener">cruxcoach.app ↗</a></td></tr>
+          <tr><th scope="row">Social</th><td><span class="pending">@walbedilo — link to add</span></td></tr>
+        </tbody>
+      </table>
+      <a class="cta cta--lg" href="mailto:albertwang2187@gmail.com">Email Albert <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <footer class="foot">
+      <span><i class="dot"></i>© 2026 Albert Wang</span>
+      <span>Creative application · Hogtown Boulders</span>
+    </footer>
+  </main>
+</div>
+
+<div class="standalone-bar">
+  <span>Build 06 · Console</span>
+  <a href="../index.html">All builds ↗</a>
+</div>
+
+<script>
+(function () {
+  if (window.self === window.top) document.body.classList.add('standalone');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  var clock = document.getElementById('clock');
+  if (clock) {
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    var tick = function () { var d = new Date(); clock.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+    tick(); setInterval(tick, 1000);
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.bay__nav a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach(function (t) { spy.observe(t); });
+  }
+
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    var light = document.querySelector('.key-light'), raf = false;
+    addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = true;
+      var x = e.clientX / innerWidth, y = e.clientY / innerHeight;
+      requestAnimationFrame(function () {
+        raf = false;
+        light.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        light.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

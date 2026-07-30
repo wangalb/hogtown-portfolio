@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>08 · Contact Sheet — Albert Wang for Hogtown Boulders</title>
+<meta name="description" content="Albert Wang: Toronto-Montréal climber, content creator, and product builder. A creative application for Hogtown Boulders.">
+
+<!-- DIRECTION CONTRACT · 08 CONTACT SHEET  (02 Specimen × 04 Broadcast — synthesis)
+  THESIS: The editor's bench, where both parents already meet. Specimen's numbered
+    plate grid IS a contact sheet; Broadcast's lit panel IS the frame pulled for
+    review. Refuses the scrolling gallery where nothing is ever selected.
+  OWN-WORLD: A graphite light table. Every asset is a numbered cell on one sheet with
+    sprocket furniture and hairline gutters; the pulled frame lifts onto a lit stage
+    above with depth, edge light and cast shadow. Mono slate lines throughout.
+  STORY: A visitor pulls frames from the sheet and inspects them one at a time, then
+    reads the documented argument beneath, then books the call.
+  FIRST VIEWPORT: The light table holds the reel, lit and slated. The contact sheet
+    sits directly under it with the reel's cell marked and nine more frames waiting.
+  FORM: Contact sheet + light table. Specimen's grid, Broadcast's stage, one selection
+    model joining them — the interaction is the fusion.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="08-contact-sheet.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="key-light" aria-hidden="true"></div>
+
+<header class="slate">
+  <a class="slate__name" href="#top">Albert Wang</a>
+  <span class="slate__job">Creative application · Hogtown Boulders</span>
+  <nav class="slate__nav" aria-label="Primary">
+    <a href="#bench">Bench</a><a href="#method">Method</a>
+    <a href="#numbers">Numbers</a><a href="#hogtown">Hogtown</a>
+  </nav>
+  <a class="slate__cta" href="mailto:albertwang2187@gmail.com">Email</a>
+</header>
+
+<main id="main">
+
+  <!-- ── Opening statement ──────────────────────────────────────── -->
+  <section class="open" id="top">
+    <p class="fig">FIG 0.0 — statement</p>
+    <h1 class="statement">
+      <b>I make climbing content people actually watch.</b>
+      I'm Albert, a Toronto–Montreal climber, content creator, and product
+      builder. I make websites, short-form videos, and animation for the
+      climbing world.
+    </h1>
+    <ul class="facts">
+      <li><i>Base</i>Toronto · Montréal</li>
+      <li><i>Practice</i>Content · Web · Motion</li>
+      <li><i>Status</i><b class="ok"><span class="dot"></span>Available</b></li>
+    </ul>
+  </section>
+
+  <!-- ── The bench: light table + contact sheet ─────────────────── -->
+  <section class="bench" id="bench">
+
+    <div class="table" role="tabpanel" id="table" aria-live="polite" aria-label="Selected frame">
+      <figure class="pulled" id="pulled">
+        <div class="pulled__glow" aria-hidden="true"></div>
+        <div class="well pulled__well" id="pulledWell" data-ratio="16/9">
+          <div class="well__note">
+            <span class="well__play" aria-hidden="true"></span>
+            <b id="pulledTitle">Showreel</b>
+            <i id="pulledSpec">16:9 master cut — replace this well</i>
+          </div>
+        </div>
+      </figure>
+      <figcaption class="pulled__slate">
+        <span class="pulled__fig" id="pulledFig">FIG 1.1</span>
+        <span class="pulled__cap" id="pulledCap">Master cut — climbing, interface, and motion.</span>
+        <span class="pulled__ratio" id="pulledRatio">16:9</span>
+      </figcaption>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet__head">
+        <p class="fig">FIG 1.0 — contact sheet</p>
+        <p class="sheet__hint">Pull a frame. <kbd>←</kbd> <kbd>→</kbd> to step through.</p>
+      </div>
+
+      <div class="cells" role="tablist" aria-label="Frames" aria-orientation="horizontal">
+        <button role="tab" aria-selected="true" aria-controls="table" class="cell"
+          data-fig="FIG 1.1" data-title="Showreel" data-spec="16:9 master cut — replace this well"
+          data-cap="Master cut — climbing, interface, and motion." data-ratio="16/9">
+          <span class="cell__n">1.1</span>
+          <span class="cell__frame" style="--r:16/9"></span>
+          <span class="cell__label">Showreel</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.2" data-title="Most-watched climb" data-spec="9:16 vertical — replace this well"
+          data-cap="My best-performing climbing video." data-ratio="9/16">
+          <span class="cell__n">1.2</span>
+          <span class="cell__frame" style="--r:9/16"></span>
+          <span class="cell__label">Most-watched</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.3" data-title="Climbing humour" data-spec="9:16 vertical — replace this well"
+          data-cap="A joke every climber gets in the first two seconds." data-ratio="9/16">
+          <span class="cell__n">1.3</span>
+          <span class="cell__frame" style="--r:9/16"></span>
+          <span class="cell__label">Humour</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.4" data-title="Community moment" data-spec="9:16 vertical — replace this well"
+          data-cap="The kind of gym moment people tag their friends in." data-ratio="9/16">
+          <span class="cell__n">1.4</span>
+          <span class="cell__frame" style="--r:9/16"></span>
+          <span class="cell__label">Community</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.5" data-title="Beginner-friendly" data-spec="9:16 vertical — replace this well"
+          data-cap="Making a hard-looking move feel doable." data-ratio="9/16">
+          <span class="cell__n">1.5</span>
+          <span class="cell__frame" style="--r:9/16"></span>
+          <span class="cell__label">Beginner</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.6" data-title="Interface animation" data-spec="16:9 clip — replace this well"
+          data-cap="The typewriter, radar demo, and game UI from CruxCoach, animated." data-ratio="16/9">
+          <span class="cell__n">1.6</span>
+          <span class="cell__frame" style="--r:16/9"></span>
+          <span class="cell__label">Interface anim</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.7" data-title="Animation in my edits" data-spec="16:9 clip — replace this well"
+          data-cap="Keyframed text and effects that keep a climbing clip moving." data-ratio="16/9">
+          <span class="cell__n">1.7</span>
+          <span class="cell__frame" style="--r:16/9"></span>
+          <span class="cell__label">Edit anim</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.8" data-title="CruxCoach — desktop" data-spec="16:10 screenshot — replace this well"
+          data-cap="The landing page and web app I designed and built." data-ratio="16/10">
+          <span class="cell__n">1.8</span>
+          <span class="cell__frame" style="--r:16/10"></span>
+          <span class="cell__label">CruxCoach web</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.9" data-title="CruxCoach — mobile" data-spec="9:16 screenshot — replace this well"
+          data-cap="The iOS app, same suite, same hand." data-ratio="9/16">
+          <span class="cell__n">1.9</span>
+          <span class="cell__frame" style="--r:9/16"></span>
+          <span class="cell__label">CruxCoach iOS</span>
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="table" class="cell"
+          data-fig="FIG 1.10" data-title="Portrait" data-spec="4:5 portrait — replace this well"
+          data-cap="Albert, somewhere between Toronto and Montréal." data-ratio="4/5">
+          <span class="cell__n">1.10</span>
+          <span class="cell__frame" style="--r:4/5"></span>
+          <span class="cell__label">Portrait</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Method ─────────────────────────────────────────────────── -->
+  <section class="doc" id="method" data-reveal>
+    <p class="fig">FIG 2.0 — method</p>
+    <h2>Three things this role needs.</h2>
+
+    <div class="notes">
+      <article class="note">
+        <div class="note__id"><span class="note__n">2.1</span><span class="note__ch">CH 01</span></div>
+        <div>
+          <h3>I understand the audience</h3>
+          <p>
+            I'm an active climber, so I know the humour, the community, the
+            progression, and the moves that make climbers stop scrolling, like a
+            clean lache or a paddle dyno.
+          </p>
+        </div>
+      </article>
+      <article class="note">
+        <div class="note__id"><span class="note__n">2.2</span><span class="note__ch">CH 02</span></div>
+        <div>
+          <h3>I can produce the content, start to finish</h3>
+          <p>I take a clip from first idea to posted on my own: shoot, edit, caption, publish, and iterate on what works.</p>
+          <ul class="set">
+            <li>Concepts</li><li>Filming</li><li>Lighting</li><li>Camera</li>
+            <li>B-roll</li><li>Editing</li><li>Animation</li><li>Captions</li>
+            <li>Publishing</li><li>Iteration</li>
+          </ul>
+        </div>
+      </article>
+      <article class="note">
+        <div class="note__id"><span class="note__n">2.3</span><span class="note__ch">CH 03</span></div>
+        <div>
+          <h3>I design beyond social</h3>
+          <p>
+            I designed and built the whole CruxCoach suite: the web app, the iOS app,
+            and the landing page. Not just the colours, but the structure, copy, UX,
+            interaction, animation, and the front-end build.
+          </p>
+          <ul class="set">
+            <li>Web design</li><li>UX design</li><li>iOS + web</li>
+            <li>Responsive layout</li><li>Product positioning</li><li>Copy</li>
+            <li>Interaction design</li><li>Front-end build</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Numbers ────────────────────────────────────────────────── -->
+  <section class="doc" id="numbers" data-reveal>
+    <p class="fig">FIG 3.0 — organic performance</p>
+    <h2>A real body of work, not one lucky post.</h2>
+    <div class="gauge">
+      <div class="gauge__bar"><span class="dot"></span><span>ORGANIC · NO PAID PROMOTION</span><span class="gauge__span">NOV – JUN</span></div>
+      <table class="data">
+        <caption class="vh">Organic social performance, one platform, November to June, no paid promotion</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Organic views</th><td>3.5 M+</td><td>Nov – Jun</td></tr>
+          <tr><th scope="row">Climbing posts</th><td>55</td><td>Nov – Jun</td></tr>
+          <tr><th scope="row">Average views / post</th><td>64 K</td><td>Across 55 posts</td></tr>
+          <tr><th scope="row">New followers</th><td>~200</td><td>Nov – Jun</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote class="pull">
+      The biggest lesson wasn't how to go viral. It was how to turn a vague idea
+      into a clear visual premise a climber understands in the first two seconds.
+    </blockquote>
+  </section>
+
+  <!-- ── CruxCoach ──────────────────────────────────────────────── -->
+  <section class="doc" id="cruxcoach" data-reveal>
+    <p class="fig">FIG 4.0 — case study</p>
+    <h2>CruxCoach</h2>
+    <div class="case">
+      <div>
+        <h3>A climbing training app, built to feel like a game.</h3>
+        <p>
+          The landing page opens on three words, &ldquo;Make ___ Addictive,&rdquo;
+          with a typewriter cycling through hangboarding, stretching, and technique
+          drills. Below it, a Pokémon-style dialog box and a six-stat hexagon radar
+          show what the app does. I designed and built the whole suite: the web app,
+          the iOS app, and this landing page.
+        </p>
+        <dl class="roles">
+          <div><dt>Design</dt><dd>Product &amp; UX across web and iOS</dd></div>
+          <div><dt>Page</dt><dd>Structure, copy &amp; positioning</dd></div>
+          <div><dt>Motion</dt><dd>Typewriter, radar demo, game UI</dd></div>
+          <div><dt>Build</dt><dd>Responsive front-end</dd></div>
+        </dl>
+        <a class="link" href="https://cruxcoach.app" target="_blank" rel="noopener">cruxcoach.app ↗</a>
+      </div>
+      <aside class="xref">
+        <p class="fig">See also</p>
+        <p>Frames <b>1.8</b> and <b>1.9</b> on the sheet above.</p>
+        <a class="xref__go" href="#bench" data-pull="7">Pull 1.8 — desktop ↑</a>
+        <a class="xref__go" href="#bench" data-pull="8">Pull 1.9 — mobile ↑</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── Why Hogtown ────────────────────────────────────────────── -->
+  <section class="feature" id="hogtown" data-reveal>
+    <div class="feature__wash" aria-hidden="true"></div>
+    <p class="fig">FIG 5.0 — the reason</p>
+    <h2 class="feature__h">Why Hogtown</h2>
+    <p class="feature__p">
+      Good gym content is more than holds and class times. It's the regulars, the
+      inside jokes, the projects people are stuck on, and the sends that get the
+      whole room cheering. That's the stuff I already notice, and I'd care about
+      getting it right for Hogtown.
+    </p>
+    <ul class="set set--feature">
+      <li>Member &amp; staff stories</li><li>Route-setting content</li>
+      <li>Climbing humour</li><li>Beginner-friendly series</li>
+      <li>Event recaps</li><li>A stronger website</li>
+    </ul>
+  </section>
+
+  <!-- ── About ──────────────────────────────────────────────────── -->
+  <section class="doc" data-reveal>
+    <p class="fig">FIG 6.0 — about</p>
+    <h2>About Albert</h2>
+    <div class="about">
+      <p>
+        I'm a Toronto–Montreal climber and the builder behind CruxCoach. I like
+        the whole arc of a piece: finding an idea worth filming, shooting it,
+        cutting it, and paying attention to what actually lands with people.
+      </p>
+      <p>I can film, edit, design, and ship a project on my own, and I move fast once I have a direction.</p>
+      <a class="xref__go" href="#bench" data-pull="9">Pull 1.10 — portrait ↑</a>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────────────────────── -->
+  <section class="doc" id="contact" data-reveal>
+    <p class="fig">FIG 7.0 — contact</p>
+    <h2 class="close__h">Let's talk.</h2>
+    <p class="close__line">I'd like to help shape what Hogtown looks and sounds like online.</p>
+    <div class="gauge gauge--close">
+      <div class="gauge__bar"><span class="dot"></span><span>SIGN-OFF</span></div>
+      <table class="data data--contact">
+        <caption class="vh">Contact details</caption>
+        <tbody>
+          <tr><th scope="row">Email</th><td><a class="link" href="mailto:albertwang2187@gmail.com">albertwang2187@gmail.com</a></td></tr>
+          <tr><th scope="row">Résumé</th><td><span class="pending">Résumé (PDF) — to add</span></td></tr>
+          <tr><th scope="row">CruxCoach</th><td><a class="link" href="https://cruxcoach.app" target="_blank" rel="noopener">cruxcoach.app ↗</a></td></tr>
+          <tr><th scope="row">Social</th><td><span class="pending">@walbedilo — link to add</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <a class="cta" href="mailto:albertwang2187@gmail.com">Email Albert <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><span class="dot"></span>© 2026 Albert Wang</span>
+  <span>Creative application · Hogtown Boulders</span>
+  <a href="mailto:albertwang2187@gmail.com">albertwang2187@gmail.com</a>
+</footer>
+
+<div class="standalone-bar">
+  <span>Build 08 · Contact Sheet</span>
+  <a href="../index.html">All builds ↗</a>
+</div>
+
+<script>
+(function () {
+  if (window.self === window.top) document.body.classList.add('standalone');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // ── The bench. Pulling a frame is this build's whole argument. ──
+  var cells = [].slice.call(document.querySelectorAll('.cell'));
+  var pulled = document.getElementById('pulled');
+  var well = document.getElementById('pulledWell');
+  var current = 0;
+
+  var fields = {
+    fig: document.getElementById('pulledFig'),
+    title: document.getElementById('pulledTitle'),
+    spec: document.getElementById('pulledSpec'),
+    cap: document.getElementById('pulledCap'),
+    ratio: document.getElementById('pulledRatio')
+  };
+
+  function pull(i, focus) {
+    if (i < 0 || i >= cells.length) return;
+    var cell = cells[i];
+    current = i;
+
+    cells.forEach(function (c, n) {
+      c.setAttribute('aria-selected', String(n === i));
+      c.tabIndex = n === i ? 0 : -1;
+    });
+
+    var swap = function () {
+      fields.fig.textContent = cell.dataset.fig;
+      fields.title.textContent = cell.dataset.title;
+      fields.spec.textContent = cell.dataset.spec;
+      fields.cap.textContent = cell.dataset.cap;
+      fields.ratio.textContent = cell.dataset.ratio.replace('/', ':');
+      well.style.aspectRatio = cell.dataset.ratio;
+      well.dataset.ratio = cell.dataset.ratio;
+      // Numeric ratio drives the width clamp, so the frame fits both the height
+      // budget and the column at every viewport.
+      var parts = cell.dataset.ratio.split('/');
+      well.style.setProperty('--arn', (parseFloat(parts[0]) / parseFloat(parts[1])).toFixed(4));
+    };
+
+    if (reduce) { swap(); }
+    else {
+      // Frame change reads as a cut, not a crossfade: out fast, in on the beat.
+      pulled.classList.add('is-swapping');
+      setTimeout(function () {
+        swap();
+        pulled.classList.remove('is-swapping');
+      }, 160);
+    }
+
+    if (focus) cell.focus();
+  }
+
+  cells.forEach(function (c, i) {
+    c.tabIndex = i === 0 ? 0 : -1;
+    c.addEventListener('click', function () { pull(i); });
+  });
+
+  document.querySelector('.cells').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pull((current + 1) % cells.length, true); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pull((current - 1 + cells.length) % cells.length, true); }
+    else if (e.key === 'Home') { e.preventDefault(); pull(0, true); }
+    else if (e.key === 'End') { e.preventDefault(); pull(cells.length - 1, true); }
+  });
+
+  // Cross-references pull the frame they name, then scroll the bench into view.
+  document.querySelectorAll('[data-pull]').forEach(function (a) {
+    a.addEventListener('click', function () { pull(parseInt(a.dataset.pull, 10)); });
+  });
+
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    var light = document.querySelector('.key-light'), raf = false;
+    addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = true;
+      var x = e.clientX / innerWidth, y = e.clientY / innerHeight;
+      requestAnimationFrame(function () {
+        raf = false;
+        light.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        light.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
